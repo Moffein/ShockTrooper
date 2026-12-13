@@ -2,6 +2,7 @@
 using RoR2;
 using RoR2.Skills;
 using RoR2.UI;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using UnityEngine;
@@ -40,7 +41,7 @@ namespace EntityStates.GaleShockTrooperStates.Weapon.MissilePainter
         public static float smokeEffectFrequency = 10f;
         private float smokeEffectStopwatch = 0f;
 
-        private Indicator generalIndicator;
+        private STIndicator generalIndicator;
         private float lockonDuration;
         private float lockonStopwatch;
 
@@ -89,7 +90,7 @@ namespace EntityStates.GaleShockTrooperStates.Weapon.MissilePainter
         {
             base.OnEnter();
             search = new BullseyeSearch();
-            generalIndicator = new Indicator(gameObject, missileTrackingIndicator);
+            generalIndicator = new STIndicator(gameObject, missileTrackingIndicator);
             targetList = new List<TargetInfo>();
             lockonStopwatch = 0f;
             lockonDuration = baseLockonDuration / attackSpeedStat;
@@ -377,7 +378,6 @@ namespace EntityStates.GaleShockTrooperStates.Weapon.MissilePainter
 
         public class STMissileIndicator : Indicator
         {
-            // Token: 0x06001732 RID: 5938 RVA: 0x000A5A5C File Offset: 0x000A3C5C
             public override void UpdateVisualizer()
             {
                 base.UpdateVisualizer();
@@ -404,13 +404,32 @@ namespace EntityStates.GaleShockTrooperStates.Weapon.MissilePainter
                 }
             }
 
-            // Token: 0x06001733 RID: 5939 RVA: 0x00011F95 File Offset: 0x00010195
             public STMissileIndicator(GameObject owner, GameObject visualizerPrefab) : base(owner, visualizerPrefab)
             {
             }
 
-            // Token: 0x04001E35 RID: 7733
+            //DLC4 patch broke OnDestroyVisualizer and I have no clue why
+            public override void OnDestroyVisualizer()
+            {
+                this.visualizerTransform = null;
+                this.visualizerRenderers.Clear();
+            }
+
             public int missileCount;
+        }
+
+        public class STIndicator : Indicator
+        {
+            //DLC4 patch broke OnDestroyVisualizer and I have no clue why
+            public override void OnDestroyVisualizer()
+            {
+                this.visualizerTransform = null;
+                this.visualizerRenderers.Clear();
+            }
+
+            public STIndicator(GameObject owner, GameObject visualizerPrefab) : base(owner, visualizerPrefab)
+            {
+            }
         }
     }
 }

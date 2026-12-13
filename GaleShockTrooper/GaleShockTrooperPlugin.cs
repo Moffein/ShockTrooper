@@ -30,7 +30,7 @@ namespace GaleShockTrooper
     {
         public const string MODUID = "com.TheConstellate.ShockTrooper";
         public const string MODNAME = "Shock Trooper";
-        public const string MODVERSION = "1.2.7";
+        public const string MODVERSION = "1.2.8";
 
         public const string DEVELOPER_PREFIX = "GALE";
 
